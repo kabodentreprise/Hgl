@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>HGL PROJECT 229</title>
+<meta name="claude:search" content="Application web et mobile de gestion de projet et de suivi-évaluation pour tout gestionnaire de projet. On crée ses projets, on planifie et suit les activités, les indicateurs et les dépenses, on collecte sur le terrain avec GPS et photo, et on génère un rapport. Alertes vert, orange, rouge. Fonctionne hors-ligne, données gardées sur l’appareil.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B4F3A">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700&family=Source+Sans+3:wght@400;600&display=swap">
+<style>
+:root{--bg:#EEF1EC;--surf:#fff;--ink:#12261D;--mut:#55665C;--line:#D3DBD2;--brand:#0B4F3A;--btn:#0B4F3A;--g:#1E9E5A;--o:#D97E00;--r:#CF2E2E;--y:#F4C20D;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0C1511;--surf:#14211A;--ink:#E6EFE8;--mut:#9CB0A4;--line:#25382D;--brand:#0A3A2B;--btn:#1B9467;--g:#35C07A;--o:#F0A030;--r:#F0605C;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0C1511;--surf:#14211A;--ink:#E6EFE8;--mut:#9CB0A4;--line:#25382D;--brand:#0A3A2B;--btn:#1B9467;--g:#35C07A;--o:#F0A030;--r:#F0605C;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Source Sans 3",system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--brand);z-index:10}
+h1,h2,h3{font-family:Sora,"Trebuchet MS",sans-serif;margin:0;line-height:1.2}
+h2{font-size:1.25rem;margin-bottom:10px}h3{font-size:1rem;margin-bottom:8px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:11;background:var(--brand);color:#fff;display:flex;align-items:center;gap:10px;padding:10px 16px}
+.logo{display:flex;align-items:center;gap:8px;font-family:Sora,sans-serif;font-weight:700}
+.logo b{background:var(--y);color:#10261C;padding:2px 7px;border-radius:4px}
+.logo small{font-weight:500;font-size:.78rem;opacity:.9}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:12;display:grid;grid-template-columns:repeat(3,1fr);background:var(--surf);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav button{border:0;background:none;color:var(--mut);font:inherit;font-size:.74rem;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:56px;cursor:pointer;position:relative}
+nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav .on{color:var(--btn);font-weight:600}
+nav .on::after{content:"";position:absolute;top:0;left:25%;right:25%;height:3px;background:var(--btn);border-radius:0 0 3px 3px}
+nav .bd{position:absolute;top:4px;left:55%;background:var(--r);color:#fff;border-radius:9px;font-size:.65rem;padding:0 5px}
+main{max-width:980px;margin:0 auto;padding:16px 16px 100px}
+@media(min-width:860px){nav{top:0;bottom:auto;right:auto;width:150px;grid-template-columns:1fr;grid-auto-rows:60px;padding-top:calc(60px + env(safe-area-inset-top,0px));border-top:0;border-right:1px solid var(--line)}main{margin-left:170px;padding-bottom:40px}}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:12px}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--surf);border:1px solid var(--line);border-radius:10px;padding:12px}
+.kpi b{display:block;font:700 1.6rem Sora,sans-serif}.kpi span{color:var(--mut);font-size:.85rem}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;flex:none}
+.g{background:var(--g)}.o{background:var(--o)}.r{background:var(--r)}.na{background:var(--mut)}
+.row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}.row>div{min-width:0;flex:1}.row small{color:var(--mut);display:block}.cl{cursor:pointer}
+.bar{display:grid;grid-template-columns:74px 1fr 40px;gap:8px;align-items:center;font-size:.82rem;color:var(--mut);margin:3px 0}
+.bar s{height:8px;background:var(--line);border-radius:4px;display:block;overflow:hidden;text-decoration:none}
+.bar s i{display:block;height:100%}
+label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 4px}
+input,select,textarea{width:100%;min-height:44px;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+input[type=range]{padding:0;accent-color:var(--btn)}
+.btn{border:0;background:var(--btn);color:#fff;font:600 1rem "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;cursor:pointer}
+.btn.alt{background:transparent;color:var(--btn);border:1.5px solid var(--btn)}
+.btn.sm{min-height:36px;padding:0 12px;font-size:.88rem}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0 12px}
+.tabs button{border:1px solid var(--line);background:var(--surf);color:var(--ink);border-radius:99px;padding:8px 14px;min-height:40px;font:inherit;white-space:nowrap;cursor:pointer}
+.tabs .on{background:var(--btn);color:#fff;border-color:var(--btn)}
+.mut{color:var(--mut)}.note{font-size:.85rem;color:var(--mut)}
+img.th{width:100%;max-width:240px;border-radius:8px;margin-top:8px;display:block}
+.sheet{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.5);display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--surf);width:100%;max-width:560px;max-height:90%;overflow:auto;border-radius:14px 14px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+@media(min-width:860px){.sheet{align-items:center}.sheet>div{border-radius:14px}}
+#toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:8px;z-index:40;font-size:.9rem;max-width:90%;display:none}
+table{width:100%;border-collapse:collapse;font-size:.85rem}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}.sc{overflow-x:auto}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><div class="logo"><b>HGL</b><span>PROJECT 229<br><small>Gestion et suivi-évaluation de projets</small></span></div></header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<div id="toast" role="status"></div>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),fmt=n=>Math.round(n).toLocaleString('fr-FR');
+const uid=()=>Math.random().toString(36).slice(2,9),dd=n=>new Date(Date.now()+n*864e5).toISOString().slice(0,10),today=()=>dd(0),avg=a=>a.length?a.reduce((s,x)=>s+x,0)/a.length:0;
+let DB={pr:[]},T={tab:'home',pid:null,sub:'vue'},V={note:'',gps:null,photo:null};
+try{DB=JSON.parse(localStorage.getItem('hgl229g'))||DB}catch(e){}
+const save=()=>{try{localStorage.setItem('hgl229g',JSON.stringify(DB))}catch(e){toast('Mémoire pleine : copiez une sauvegarde puis supprimez des photos.')}};
+const cur=id=>DB.pr.find(p=>p.id===id),touch=p=>{p.u=Date.now();save()};
+function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)}
+const NAME=s=>String(s||'projet').normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,40)||'projet';
+async function dl(name,data){
+ if(window.claude&&claude.use){try{const d=await claude.use('downloads');if(!d){toast('Téléchargement indisponible dans cette vue. Utilisez l’application installée.');return}await d.save({filename:name,data});toast('Fichier prêt : '+name)}catch(e){toast(e&&e.code==='declined'?'Téléchargement annulé.':'Téléchargement impossible ici. Utilisez l’application installée.')}return}
+ try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([data]));a.download=name;document.body.appendChild(a);a.click();a.remove();toast('Fichier téléchargé : '+name)}catch(e){toast('Téléchargement impossible sur ce navigateur.')}}
+const csv=r=>'\ufeff'+r.map(x=>x.map(c=>'"'+String(c??'').replace(/"/g,'""')+'"').join(';')).join('\r\n');
+const TBL=(p,k)=>({act:csv([['Activité','Responsable','Échéance','Avancement (%)'],...p.tasks.map(t=>[t.t,t.who,t.due,t.p])]),ind:csv([['Indicateur','Unité','Valeur atteinte','Cible','Taux (%)'],...p.inds.map(x=>[x.n,x.u,x.v,x.tg,x.tg?Math.round(x.v/x.tg*100):0])]),dep:csv([['Date','Libellé','Montant ('+p.cur+')'],...p.exp.map(e=>[e.d,e.l,e.a])])})[k];
+function exp1(id,k){const p=cur(id),f={act:['activites','csv'],ind:['indicateurs','csv'],dep:['depenses','csv'],rap:['rapport','html'],ter:['fiches-terrain','html'],all:['sauvegarde','json']}[k];
+ dl(NAME(p.name)+'-'+f[0]+'.'+f[1],k==='rap'?repHtml([p]):k==='ter'?repHtml([p],1):k==='all'?JSON.stringify({pr:[p]}):TBL(p,k))}
+function expAll(k){const n='hgl-project-229-'+today();dl(k==='json'?n+'-sauvegarde.json':k==='rap'?n+'-rapports.html':n+'-projets.csv',k==='json'?JSON.stringify(DB):k==='rap'?repHtml(DB.pr):csv([['Projet','Secteur','Lieu','Bailleur','Budget','Devise','Début','Fin','Physique (%)','Prévu (%)','Dépenses (%)','État'],...DB.pr.map(p=>{const m=M(p);return[p.name,p.sector,p.place,p.client,p.budget,p.cur,p.start,p.end,m.phys,m.plan,m.fin,LBL[m.s]]})]))}
+function repHtml(ps,only){const tb=(h,rows)=>`<table><tr>${h.map(x=>`<th>${esc(x)}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;
+ const fich=p=>p.visits.length?p.visits.map(v=>`<p><b>${new Date(v.ts).toLocaleString('fr-FR')}</b> · ${v.st==='attente'?'À valider':'Certifiée'}${v.la?' · GPS '+v.la.toFixed(5)+', '+v.lo.toFixed(5):''}<br>${esc(v.note)}${v.photo?`<br><img src="${v.photo}" alt="Photo">`:''}</p>`).join(''):'<p>Aucune fiche de terrain.</p>';
+ const body=ps.map(p=>{const m=M(p);return `<h1>${esc(p.name)}</h1><p>${esc(p.sector)} · ${esc(p.place)} · ${esc(p.client)}<br>Du ${p.start} au ${p.end} · budget ${fmt(p.budget)} ${esc(p.cur)} · ${fmt(p.ben)} bénéficiaires visés</p>`+(only?`<h2>Fiches de terrain</h2>${fich(p)}`:`<p>${esc(R(p).txt)}</p><h2>Indicateurs clés</h2>${tb(['Physique','Prévu','Dépenses','Risque'],[[m.phys+' %',m.plan+' %',m.fin+' %',m.risk+' / 100']])}<h2>Activités</h2>${tb(['Activité','Responsable','Échéance','Avancement'],p.tasks.map(t=>[t.t,t.who,t.due,t.p+' %']))}<h2>Indicateurs de résultats</h2>${tb(['Indicateur','Valeur','Cible','Taux'],p.inds.map(x=>[x.n,fmt(x.v)+' '+x.u,fmt(x.tg),(x.tg?Math.round(x.v/x.tg*100):0)+' %']))}<h2>Dépenses</h2>${tb(['Date','Libellé','Montant'],p.exp.map(e=>[e.d,e.l,fmt(e.a)+' '+p.cur]))}<h2>Fiches de terrain</h2>${fich(p)}`)}).join('<hr>');
+ return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>HGL PROJECT 229 – Rapport</title><style>body{font:15px/1.5 system-ui,sans-serif;max-width:820px;margin:24px auto;padding:0 16px;color:#12261D}h1{color:#0B4F3A}h2{margin-top:24px;border-bottom:2px solid #F4C20D}table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid #ccc;padding:5px 8px;text-align:left}th{background:#EEF1EC}img{max-width:260px;border-radius:6px}hr{margin:40px 0}</style></head><body>${body}<p style="color:#666;font-size:12px">Généré le ${new Date().toLocaleString('fr-FR')} avec HGL PROJECT 229.</p></body></html>`}
+const LBL={g:'Vert',o:'Orange',r:'Rouge',n:'À compléter'},CL=s=>s==='n'?'na':s;
+function M(p){const phys=Math.round(avg(p.tasks.map(t=>t.p))),span=new Date(p.end)-new Date(p.start),plan=span>0?Math.max(0,Math.min(100,Math.round((Date.now()-new Date(p.start))/span*100))):0,sp=p.exp.reduce((s,e)=>s+e.a,0),fin=p.budget>0?Math.round(sp/p.budget*100):0,last=Math.max(p.u||0,...p.visits.map(v=>v.ts)),idle=Math.floor((Date.now()-last)/864e5),late=p.tasks.filter(t=>t.due&&t.due<today()&&t.p<100).length,g=plan-phys,f=fin-phys,why=[];
+ if(g>=10)why.push('Avancement en retard de '+g+' points sur le calendrier');if(f>=10)why.push('Les dépenses devancent les travaux de '+f+' points');if(idle>14)why.push('Aucune mise à jour depuis '+idle+' jours');if(late)why.push(late+' activité(s) en retard');
+ const s=!p.tasks.length?'n':(g>25||f>25||idle>30||late>2)?'r':why.length?'o':'g';
+ return{phys,plan,sp,fin,idle,late,why,s,risk:Math.min(100,Math.round(Math.max(0,g)*2+Math.max(0,f)*1.5+idle*.8+late*5))}}
+const bars=m=>{const b=(l,v,c)=>`<div class="bar"><span>${l}</span><s><i style="width:${Math.min(100,v)}%;background:${c}"></i></s><span>${v} %</span></div>`;return b('Physique',m.phys,'var(--g)')+b('Financier',m.fin,'var(--o)')+b('Prévu',m.plan,'var(--mut)')};
+const IC={home:'<path d="M3 11l9-8 9 8M5 10v10h14V10"/>',alr:'<path d="M6 17V11a6 6 0 0112 0v6l2 2H4zM10 21h4"/>',rep:'<path d="M6 3h9l4 4v14H6zM9 12h7M9 16h7"/>'};
+function nav(){const n=DB.pr.filter(p=>M(p).s==='r').length+DB.pr.reduce((s,p)=>s+p.visits.filter(v=>v.st==='attente').length,0);
+ $('#nav').innerHTML=[['home','Projets'],['alr','Alertes'],['rep','Rapport']].map(([k,l])=>`<button class="${T.tab===k?'on':''}" onclick="T.tab='${k}';T.pid=null;render();scrollTo(0,0)"><svg viewBox="0 0 24 24">${IC[k]}</svg>${l}${k==='alr'&&n?`<span class="bd">${n}</span>`:''}</button>`).join('')}
+function form(title,fs,ok,note){const d=document.createElement('div');d.className='sheet';
+ d.innerHTML=`<div role="dialog" aria-label="${esc(title)}"><h3>${esc(title)}</h3>${note?`<p class="mut">${note}</p>`:''}${fs.map(f=>`<label for="q_${f.k}">${f.l}</label>${f.t==='area'?`<textarea id="q_${f.k}" rows="7">${esc(f.v)}</textarea>`:`<input id="q_${f.k}" type="${f.t||'text'}" value="${esc(f.v)}"${f.t==='number'?' inputmode="decimal" step="any" min="0"':''}>`}`).join('')}<div class="btns"><button class="btn" id="qo">${note&&!fs.length?'Confirmer':'Enregistrer'}</button><button class="btn alt" id="qx">Annuler</button></div></div>`;
+ document.body.appendChild(d);d.onclick=e=>{if(e.target===d)d.remove()};$('#qx').onclick=()=>d.remove();
+ $('#qo').onclick=()=>{const o={};fs.forEach(f=>{const v=$('#q_'+f.k).value.trim();o[f.k]=f.t==='number'?(v===''?0:+v):v});if(ok(o)!==false){d.remove();render()}}}
+function render(){nav();const p=T.pid&&cur(T.pid);$('#main').innerHTML=p?proj(p):{home,alr,rep}[T.tab]()}
+function home(){const ps=DB.pr,ms=ps.map(M);
+ const k=ps.length?`<div class="kpis"><div class="kpi"><b>${ps.length}</b><span>Projets</span></div><div class="kpi"><b>${Math.round(avg(ms.map(m=>m.phys)))} %</b><span>Avancement physique moyen</span></div><div class="kpi"><b>${Math.round(avg(ms.map(m=>m.fin)))} %</b><span>Dépenses moyennes</span></div><div class="kpi"><b style="color:var(--r)">${ms.filter(m=>m.s==='r').length}</b><span>Alertes rouges</span></div></div>`:'';
+ return `<h2>Mes projets</h2>${k}<div class="btns" style="margin:0 0 12px"><button class="btn" onclick="newP()">Nouveau projet</button>${ps.length?'':'<button class="btn alt" onclick="DB.pr=demo();save();render()">Voir un exemple</button>'}</div>
+ ${ps.length?`<div class="card">${ps.map((p,i)=>`<div class="row cl" onclick="T.pid='${p.id}';T.sub='vue';render();scrollTo(0,0)"><span class="dot ${CL(ms[i].s)}" style="margin-top:8px"></span><div><b>${esc(p.name)}</b><small>${esc(p.place)} · ${esc(p.sector)}</small>${bars(ms[i])}</div></div>`).join('')}</div>`:'<div class="card"><h3>Aucun projet pour l’instant</h3><p class="mut">Créez votre premier projet : nom, budget et dates. Ajoutez ensuite ses activités, ses indicateurs et ses dépenses.</p></div>'}
+ <div class="card"><h3>Mes données</h3><p class="note">Tout reste sur cet appareil. Téléchargez vos projets, rapports et fiches, ou une sauvegarde complète à réimporter ailleurs.</p><div class="btns"><button class="btn sm" onclick="expAll('json')">Tout sauvegarder</button><button class="btn alt sm" onclick="expAll('rap')">Tous les rapports</button><button class="btn alt sm" onclick="expAll('csv')">Tableau des projets</button><button class="btn alt sm" onclick="exp()">Copier la sauvegarde</button><button class="btn alt sm" onclick="imp()">Importer</button></div></div>${window.PWA?installCard():''}`}
+function pform(p){const q=p||{name:'',sector:'',place:'',client:'',budget:0,cur:'FCFA',start:today(),end:dd(180),ben:0};
+ form(p?'Modifier le projet':'Nouveau projet',[{k:'name',l:'Nom du projet',v:q.name},{k:'sector',l:'Secteur',v:q.sector},{k:'place',l:'Lieu',v:q.place},{k:'client',l:'Bailleur ou client',v:q.client},{k:'budget',l:'Budget',t:'number',v:q.budget},{k:'cur',l:'Devise',v:q.cur},{k:'start',l:'Début',t:'date',v:q.start},{k:'end',l:'Fin prévue',t:'date',v:q.end},{k:'ben',l:'Bénéficiaires visés',t:'number',v:q.ben}],o=>{
+  if(!o.name)return toast('Donnez un nom au projet.'),false;if(!o.start||!o.end||o.end<=o.start)return toast('La date de fin doit suivre la date de début.'),false;
+  if(p){Object.assign(p,o);touch(p)}else{const n={id:uid(),...o,u:Date.now(),tasks:[],inds:[],exp:[],visits:[]};DB.pr.push(n);save();T.pid=n.id;T.sub='act'}})}
+const newP=()=>pform();
+function proj(p){const m=M(p),H=`<p><button class="btn alt sm" onclick="T.pid=null;render()">Retour aux projets</button></p><h2>${esc(p.name)}</h2><p class="mut">${esc(p.sector)} · ${esc(p.place)} · ${esc(p.client)}</p><div class="tabs">${[['vue','Vue'],['act','Activités'],['ind','Indicateurs'],['dep','Dépenses'],['ter','Terrain']].map(([k,l])=>`<button class="${T.sub===k?'on':''}" onclick="T.sub='${k}';render()">${l}</button>`).join('')}</div>`;return H+({vue,act,ind,dep,ter}[T.sub])(p,m)}
+function vue(p,m){return `<div class="card"><p><span class="dot ${CL(m.s)}"></span><b>${LBL[m.s]}</b>${m.s==='n'?' · ajoutez des activités pour mesurer l’avancement':' · indice de risque de retard '+m.risk+' / 100'}</p>${bars(m)}${m.why.length?'<p><b>Pourquoi :</b> '+m.why.join(' ; ')+'</p>':''}<p class="note">Physique = moyenne des activités. Prévu = temps écoulé entre le début et la fin. Financier = dépenses ÷ budget.</p></div>
+ <div class="card"><p>Budget ${fmt(p.budget)} ${esc(p.cur)} · dépensé ${fmt(m.sp)} · ${fmt(p.ben)} bénéficiaires visés${p.ben&&m.sp?' · '+fmt(m.sp/p.ben)+' '+esc(p.cur)+' dépensés par bénéficiaire':''}</p><p class="note">Du ${p.start} au ${p.end}</p><div class="btns"><button class="btn alt sm" onclick="pform(cur('${p.id}'))">Modifier</button><button class="btn alt sm" onclick="delP('${p.id}')">Supprimer</button></div></div>
+ <div class="card"><h3>Télécharger</h3><p class="note">Tout ce qui est rempli dans ce projet : avancements, résultats, dépenses et fiches.</p><div class="btns"><button class="btn sm" onclick="exp1('${p.id}','rap')">Rapport complet</button><button class="btn alt sm" onclick="exp1('${p.id}','act')">Activités</button><button class="btn alt sm" onclick="exp1('${p.id}','ind')">Indicateurs</button><button class="btn alt sm" onclick="exp1('${p.id}','dep')">Dépenses</button><button class="btn alt sm" onclick="exp1('${p.id}','ter')">Fiches de terrain</button><button class="btn alt sm" onclick="exp1('${p.id}','all')">Sauvegarde du projet</button></div></div>`}
+function delP(id){form('Supprimer ce projet ?',[],()=>{DB.pr=DB.pr.filter(p=>p.id!==id);T.pid=null;save()},'Les activités, indicateurs, dépenses et photos seront effacés de cet appareil.')}
+function act(p){return `<div class="card">${p.tasks.map((t,i)=>`<div class="row"><div><b>${esc(t.t)}</b><small>${esc(t.who||'Non assigné')}${t.due?' · échéance '+t.due:''}${t.due&&t.due<today()&&t.p<100?' · en retard':''}</small><input type="range" min="0" max="100" step="5" value="${t.p}" aria-label="Avancement" oninput="this.nextElementSibling.textContent=this.value+' %'" onchange="setT('${p.id}',${i},+this.value)"><span class="note">${t.p} %</span></div><button class="btn alt sm" aria-label="Supprimer l’activité" onclick="delT('${p.id}',${i})">×</button></div>`).join('')||'<p class="mut">Aucune activité. Ajoutez les étapes du projet et confiez-les à votre équipe.</p>'}<div class="btns"><button class="btn" onclick="addT('${p.id}')">Ajouter une activité</button><button class="btn alt" onclick="exp1('${p.id}','act')">Télécharger</button></div></div>`}
+function setT(id,i,v){const p=cur(id);p.tasks[i].p=v;touch(p);render()}
+function delT(id,i){const p=cur(id);p.tasks.splice(i,1);touch(p);render()}
+function addT(id){form('Nouvelle activité',[{k:'t',l:'Activité',v:''},{k:'who',l:'Responsable',v:''},{k:'due',l:'Échéance',t:'date',v:dd(30)}],o=>{if(!o.t)return toast('Nommez l’activité.'),false;const p=cur(id);p.tasks.push({...o,p:0});touch(p)})}
+function ind(p){return `<div class="card">${p.inds.map((x,i)=>{const r=x.tg?Math.round(x.v/x.tg*100):0;return `<div class="row"><div><b>${esc(x.n)}</b><small>${fmt(x.v)} sur ${fmt(x.tg)} ${esc(x.u)}</small><div class="bar" style="grid-template-columns:1fr 40px"><s><i style="width:${Math.min(100,r)}%;background:var(--btn)"></i></s><span>${r} %</span></div></div><button class="btn alt sm" onclick="updI('${p.id}',${i})">Mettre à jour</button></div>`}).join('')||'<p class="mut">Aucun indicateur. Exemple : nombre de bénéficiaires formés, kilomètres de piste réalisés.</p>'}<div class="btns"><button class="btn" onclick="addI('${p.id}')">Ajouter un indicateur</button><button class="btn alt" onclick="exp1('${p.id}','ind')">Télécharger</button></div></div>`}
+function addI(id){form('Nouvel indicateur',[{k:'n',l:'Indicateur',v:''},{k:'u',l:'Unité',v:''},{k:'tg',l:'Cible',t:'number',v:0}],o=>{if(!o.n)return toast('Nommez l’indicateur.'),false;const p=cur(id);p.inds.push({...o,v:0});touch(p)})}
+function updI(id,i){const p=cur(id),x=p.inds[i];form(x.n,[{k:'v',l:'Valeur atteinte',t:'number',v:x.v}],o=>{x.v=o.v;touch(p)})}
+function dep(p,m){return `<div class="card"><p><b>${fmt(m.sp)}</b> sur ${fmt(p.budget)} ${esc(p.cur)} (${m.fin} %)</p>${p.exp.map((e,i)=>`<div class="row"><div><b>${esc(e.l)}</b><small>${e.d}</small></div><b>${fmt(e.a)}</b><button class="btn alt sm" aria-label="Supprimer la dépense" onclick="delE('${p.id}',${i})">×</button></div>`).join('')||'<p class="mut">Aucune dépense enregistrée.</p>'}<div class="btns"><button class="btn" onclick="addE('${p.id}')">Ajouter une dépense</button><button class="btn alt" onclick="exp1('${p.id}','dep')">Télécharger</button></div></div>`}
+function addE(id){form('Nouvelle dépense',[{k:'l',l:'Libellé',v:''},{k:'a',l:'Montant',t:'number',v:0},{k:'d',l:'Date',t:'date',v:today()}],o=>{if(!o.l||!o.a)return toast('Indiquez un libellé et un montant.'),false;const p=cur(id);p.exp.push(o);touch(p)})}
+function delE(id,i){const p=cur(id);p.exp.splice(i,1);touch(p);render()}
+function ter(p){return `<div class="card"><h3>Fiche de terrain</h3><label for="vn">Constat</label><textarea id="vn" rows="3" oninput="V.note=this.value">${esc(V.note)}</textarea><label>Position GPS</label><span class="note">${V.gps?V.gps.la.toFixed(5)+', '+V.gps.lo.toFixed(5):'Non capturée'}</span><div class="btns"><button class="btn alt sm" onclick="gps()">Capturer ma position</button></div><label for="vp">Photo</label><input id="vp" type="file" accept="image/*" capture="environment" onchange="photo(this)">${V.photo?`<img class="th" src="${V.photo}" alt="Photo capturée">`:''}<div class="btns"><button class="btn" onclick="addV('${p.id}')">Enregistrer la fiche</button></div></div>
+ <div class="card"><h3>Fiches enregistrées</h3><div class="btns" style="margin:0 0 8px"><button class="btn alt sm" onclick="exp1('${p.id}','ter')">Télécharger les fiches</button></div>${p.visits.slice().reverse().map(v=>{const i=p.visits.indexOf(v);return `<div class="row"><div><b>${new Date(v.ts).toLocaleString('fr-FR')}</b><small>${v.st==='attente'?'À valider':'Certifiée'}${v.la?' · '+v.la.toFixed(4)+', '+v.lo.toFixed(4):''}</small>${esc(v.note)}${v.photo?`<img class="th" src="${v.photo}" alt="Photo de la fiche">`:''}${v.st==='attente'?`<div class="btns"><button class="btn sm" onclick="cert('${p.id}',${i})">Certifier</button></div>`:''}</div></div>`}).join('')||'<p class="mut">Aucune fiche. Capturez position et photo sur place.</p>'}</div>`}
+function gps(){if(!navigator.geolocation)return toast('GPS indisponible sur cet appareil.');navigator.geolocation.getCurrentPosition(x=>{V.gps={la:x.coords.latitude,lo:x.coords.longitude};render()},()=>toast('Position refusée ou indisponible. Autorisez le GPS.'),{enableHighAccuracy:true,timeout:10000})}
+function photo(el){const f=el.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,360/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);V.photo=c.toDataURL('image/jpeg',.6);render()};i.src=r.result};r.readAsDataURL(f)}
+function addV(id){if(!V.note&&!V.photo)return toast('Ajoutez un constat ou une photo.');const p=cur(id);p.visits.push({ts:Date.now(),note:V.note,la:V.gps?.la,lo:V.gps?.lo,photo:V.photo,st:'attente'});V={note:'',gps:null,photo:null};touch(p);toast('Fiche enregistrée.');render()}
+function cert(id,i){const p=cur(id);p.visits[i].st='certifiée';touch(p);render()}
+function alr(){const L=DB.pr.map(p=>[p,M(p)]).filter(([p,m])=>m.s==='o'||m.s==='r').sort((a,b)=>b[1].risk-a[1].risk),Q=DB.pr.flatMap(p=>p.visits.map((v,i)=>[p,v,i]).filter(x=>x[1].st==='attente'));
+ return `<h2>Alertes et validation</h2><div class="card"><h3>Projets en alerte</h3>${L.map(([p,m])=>`<div class="row cl" onclick="T.pid='${p.id}';T.sub='vue';render()"><span class="dot ${CL(m.s)}" style="margin-top:8px"></span><div><b>${esc(p.name)}</b><small>${LBL[m.s]} · ${m.why.join(' ; ')}</small></div></div>`).join('')||'<p class="mut">Aucune alerte. Les projets en retard ou en dérapage apparaissent ici.</p>'}</div>
+ <div class="card"><h3>Fiches de terrain à valider</h3>${Q.map(([p,v,i])=>`<div class="row"><div><b>${esc(p.name)}</b><small>${new Date(v.ts).toLocaleString('fr-FR')}</small>${esc(v.note)}${v.photo?`<img class="th" src="${v.photo}" alt="Photo">`:''}<div class="btns"><button class="btn sm" onclick="cert('${p.id}',${i})">Certifier</button></div></div></div>`).join('')||'<p class="mut">Rien à valider.</p>'}</div>`}
+function R(p){const m=M(p),ok=p.visits.filter(v=>v.st==='certifiée').length;return{m,txt:`Rapport du ${new Date().toLocaleDateString('fr-FR')} : ${p.name} (${p.place}). Avancement physique ${m.phys} %, prévu ${m.plan} %, dépenses ${m.fin} % du budget (${fmt(m.sp)} sur ${fmt(p.budget)} ${p.cur}). Situation : ${LBL[m.s]}.${m.why.length?' Points d’attention : '+m.why.join(' ; ')+'.':''} ${p.inds.map(x=>x.n+' : '+fmt(x.v)+' sur '+fmt(x.tg)+' '+x.u).join(' ; ')}. ${ok} fiche(s) de terrain certifiée(s).`}}
+function rep(){const p=cur(T.rp)||DB.pr[0];if(!p)return '<h2>Rapport</h2><div class="card"><p class="mut">Créez un projet pour générer un rapport.</p></div>';T.rp=p.id;const r=R(p);
+ return `<h2>Rapport de suivi</h2><div class="card"><label for="rs">Projet</label><select id="rs" onchange="T.rp=this.value;render()">${DB.pr.map(x=>`<option value="${x.id}"${x.id===p.id?' selected':''}>${esc(x.name)}</option>`).join('')}</select>
+ <div class="kpis" style="margin-top:12px"><div class="kpi"><b>${r.m.phys} %</b><span>Physique</span></div><div class="kpi"><b>${r.m.plan} %</b><span>Prévu</span></div><div class="kpi"><b>${r.m.fin} %</b><span>Dépenses</span></div><div class="kpi"><b>${r.m.risk}</b><span>Risque / 100</span></div></div><p>${esc(r.txt)}</p>
+ <div class="sc"><table><tr><th>Activité</th><th>Responsable</th><th>Échéance</th><th>Avancement</th></tr>${p.tasks.map(t=>`<tr><td>${esc(t.t)}</td><td>${esc(t.who)}</td><td>${t.due||''}</td><td>${t.p} %</td></tr>`).join('')}</table></div>
+ <div class="btns"><button class="btn" onclick="exp1('${p.id}','rap')">Télécharger le rapport complet</button><button class="btn alt" onclick="cp(R(cur('${p.id}')).txt)">Copier le résumé</button></div><p class="note">Pour un PDF : ouvrez le fichier téléchargé, puis imprimez-le en PDF depuis votre navigateur.</p></div>`}
+function cp(t,m){try{navigator.clipboard.writeText(t).then(()=>toast(m||'Texte copié.'),()=>toast('Copie impossible. Sélectionnez le texte à la main.'))}catch(e){toast('Copie impossible. Sélectionnez le texte à la main.')}}
+const exp=()=>cp(JSON.stringify(DB),'Sauvegarde copiée. Collez-la dans une note ou un message.');
+function imp(){form('Importer une sauvegarde',[{k:'j',l:'Collez ici la sauvegarde',t:'area',v:''}],o=>{try{const d=JSON.parse(o.j);if(!Array.isArray(d.pr))throw 0;d.pr.forEach(x=>{const i=DB.pr.findIndex(y=>y.id===x.id);if(i<0)DB.pr.push(x);else DB.pr[i]=x});save();toast('Sauvegarde importée : '+d.pr.length+' projet(s).')}catch(e){toast('Sauvegarde invalide. Copiez-la en entier.');return false}},'Les projets de la sauvegarde sont ajoutés, ou mis à jour s’ils existent déjà.')}
+function demo(){const S=-90,E=90,mk=(a,b)=>[dd(a),dd(b)];return[
+{id:uid(),name:'Construction d’une école primaire',sector:'Éducation',place:'Abomey-Calavi',client:'Bailleur partenaire',budget:120000000,cur:'FCFA',start:dd(-90),end:dd(90),ben:450,u:Date.now(),tasks:[{t:'Fondations',who:'Akouavi',due:dd(-50),p:100},{t:'Élévation des murs',who:'Akouavi',due:dd(-5),p:70},{t:'Toiture',who:'Équipe B',due:dd(40),p:20},{t:'Finitions',who:'Équipe B',due:dd(85),p:0}],inds:[{n:'Salles de classe livrées',u:'salles',tg:3,v:0}],exp:[{l:'Avance entrepreneur',a:40000000,d:dd(-80)},{l:'Matériaux',a:25000000,d:dd(-30)}],visits:[]},
+{id:uid(),name:'Aménagement de 200 ha de maïs',sector:'Agriculture',place:'Parakou',client:'Partenaire technique',budget:210000000,cur:'FCFA',start:dd(-120),end:dd(60),ben:320,u:Date.now()-40*864e5,tasks:[{t:'Défrichage',who:'Coopérative',due:dd(-70),p:100},{t:'Labour et semis',who:'Coopérative',due:dd(-20),p:35},{t:'Récolte',who:'Coopérative',due:dd(55),p:0}],inds:[{n:'Producteurs encadrés',u:'producteurs',tg:320,v:140}],exp:[{l:'Semences et intrants',a:90000000,d:dd(-60)},{l:'Matériel agricole',a:60000000,d:dd(-25)}],visits:[]}]}
+let DEF=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DEF=e;render()});addEventListener('appinstalled',()=>{DEF=null;render()});
+const installCard=()=>matchMedia('(display-mode: standalone)').matches?'':`<div class="card"><h3>Installer sur mon téléphone</h3><p class="note">Ouvrez l’application comme une application normale, même sans internet.</p>${DEF?'<div class="btns"><button class="btn" onclick="inst()">Installer l’application</button></div>':'<p class="note">Android : menu ⋮ du navigateur, puis « Installer l’application ». iPhone : bouton Partager, puis « Sur l’écran d’accueil ».</p>'}</div>`;
+async function inst(){DEF.prompt();await DEF.userChoice;DEF=null;render()}
+render();
+</script>
+</body>
+</html>
